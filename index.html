@@ -185,6 +185,89 @@
   }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+  .tabs { display: flex; gap: 24px; margin: 20px 0 0; border-bottom: 1px solid var(--line); }
+  .tabs a {
+    padding: 8px 0; margin-bottom: -1px; border-bottom: 2px solid transparent;
+    color: var(--muted); text-decoration: none; font-weight: 600;
+  }
+  .tabs a:hover { color: var(--text); }
+  .tabs a[aria-current="page"] { color: var(--text); border-color: var(--silver); }
+
+  /* Statistics */
+  .st-empty { margin-top: 28px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 24px 0 24px; }
+  .chip {
+    padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line);
+    background: none; color: var(--muted); font-size: .875rem; cursor: pointer;
+  }
+  .chip:hover { color: var(--text); }
+  .chip[aria-pressed="true"] { background: var(--silver); border-color: var(--silver); color: #1d2128; font-weight: 600; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 16px 20px; margin: 0 0 44px; }
+  .tile { display: grid; align-content: start; }
+  .tile b { font-size: 1.75rem; line-height: 1.15; font-variant-numeric: normal; }
+  .tile span { color: var(--muted); font-size: .875rem; }
+  .tile small { color: var(--muted); font-size: .75rem; }
+  .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .seg { display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .seg button { background: none; border: 0; padding: 4px 12px; color: var(--muted); font-size: .875rem; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--raised); color: var(--text); }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 4px 0 10px; font-size: .875rem; color: var(--muted); }
+  .legend i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; background: var(--c); margin-right: 6px; }
+  .chart svg { display: block; overflow: visible; }
+  .chart text, .mini text { fill: var(--muted); font: 11px "Archivo", system-ui, sans-serif; }
+  .chart text.val { fill: var(--text); font-size: 13px; font-weight: 650; }
+  .chart .grid { stroke: #2c313a; }
+  .chart .axis, .mini .axis { stroke: #4a515d; }
+  .chart .goal-line { stroke: var(--muted); stroke-opacity: .6; }
+  .chart .proj { stroke: var(--muted); stroke-width: 2; stroke-dasharray: 2 5; stroke-linecap: round; }
+  .chart .cross { stroke: var(--muted); }
+  .hit { fill: transparent; }
+  .hit:hover { fill: rgb(255 255 255 / .05); }
+  .share { display: flex; gap: 2px; height: 28px; margin: 12px 0 10px; }
+  .share span {
+    display: flex; align-items: center; min-width: 0; padding: 0 8px; border-radius: 4px;
+    background: var(--c); color: #14171c; font-size: .8rem; font-weight: 650; white-space: nowrap;
+  }
+  .heat { display: grid; gap: 3px; align-items: center; font-size: .75rem; color: var(--muted); }
+  .heat .cell { height: 26px; border-radius: 3px; background: var(--raised); }
+  .heat .h { text-align: center; }
+  .heat .tot { text-align: right; color: var(--text); }
+  .heat-key { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: .75rem; color: var(--muted); }
+  .heat-key i { width: 120px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, color-mix(in oklab, var(--heat) 20%, var(--raised)), var(--heat)); }
+  #view-stats { --heat: #9dc8f7; }
+  .hbars { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; }
+  .hbars li { display: grid; grid-template-columns: minmax(0, 12em) 1fr 2.5em; gap: 12px; align-items: center; line-height: 1.25; }
+  .hbars .name { font-size: .9rem; }
+  .hbars .n { text-align: right; }
+  .track { display: flex; gap: 2px; height: 14px; }
+  .track span { background: var(--c); min-width: 2px; }
+  .track span:last-child { border-radius: 0 4px 4px 0; }
+  .hbars li[data-person] { cursor: pointer; }
+  .hbars li.dim { opacity: .35; }
+  .multi { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin-top: 12px; }
+  .card {
+    display: grid; gap: 6px; padding: 12px 14px; text-align: left; cursor: pointer;
+    background: var(--raised); border: 1px solid transparent; border-radius: 10px; font: inherit; color: inherit;
+  }
+  .card:hover { border-color: var(--line); }
+  .card.on { border-color: var(--silver); }
+  .card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .card-head b { font-size: 1.15rem; }
+  .card-head span, .card .meta { color: var(--muted); font-size: .8rem; }
+  .mini svg { display: block; }
+  .facts li { grid-template-columns: 1fr auto; }
+  .facts .val { text-align: right; white-space: nowrap; font-weight: 600; }
+  .tip {
+    position: fixed; z-index: 10; left: 0; top: 0; max-width: 260px; padding: 6px 9px;
+    background: #0f1217; border: 1px solid var(--line); border-radius: 6px;
+    color: var(--text); font-size: .8rem; white-space: pre-line; pointer-events: none;
+    opacity: 0; transition: opacity .1s;
+  }
+  .tip.show { opacity: 1; }
+
+  @media (max-width: 560px) {
+    .hbars li { grid-template-columns: minmax(0, 8.5em) 1fr 2.2em; gap: 8px; }
+  }
   @media (max-width: 560px) {
     h1 { font-size: 2rem; }
     form { grid-template-columns: 1fr 1fr; }
@@ -209,6 +292,12 @@
   </section>
 
   <div id="app">
+  <nav class="tabs" id="tabs">
+    <a href="#" data-view="counter">Counter</a>
+    <a href="#statistics" data-view="stats">Statistics</a>
+  </nav>
+
+  <div id="view-counter">
   <div class="shelf" id="shelf" aria-label="Alle getrunkenen Dosen"></div>
   <div class="totals" id="totals"></div>
   <div class="goal" id="goal"></div>
@@ -272,6 +361,67 @@
     <button class="link" id="import" type="button">Daten importieren</button>
     <input type="file" id="importFile" accept="application/json" hidden>
   </footer>
+  </div>
+
+  <div id="view-stats" hidden>
+    <p class="note st-empty" id="st-empty">Noch keine Dosen, also noch keine Statistik.</p>
+    <div id="st-body">
+      <div class="chips" id="st-filter" role="group" aria-label="Statistik für"></div>
+      <div class="tiles" id="st-tiles"></div>
+
+      <section>
+        <div class="sec-head">
+          <h2 class="narrow">Verlauf</h2>
+          <div class="seg" role="group" aria-label="Zeitraster">
+            <button type="button" data-gran="day">Tage</button>
+            <button type="button" data-gran="week">Wochen</button>
+          </div>
+        </div>
+        <p class="note" id="st-timeline-note" hidden></p>
+        <div class="legend" id="st-timeline-legend"></div>
+        <div class="chart" id="st-timeline"></div>
+      </section>
+
+      <section>
+        <h2 class="narrow" id="st-cum-title">Weg zum Ziel</h2>
+        <p class="note" id="st-cum-note"></p>
+        <div class="chart" id="st-cum"></div>
+      </section>
+
+      <section>
+        <h2 class="narrow">Marken</h2>
+        <div id="st-share"></div>
+      </section>
+
+      <section>
+        <h2 class="narrow">Wann wird getrunken</h2>
+        <p class="note">Dosen nach Wochentag und Uhrzeit, 12 heißt 12 bis 13 Uhr. Ohne Startbestand.</p>
+        <div id="st-heat"></div>
+      </section>
+
+      <section>
+        <h2 class="narrow">Lieblingssorten</h2>
+        <ul class="hbars" id="st-flavors"></ul>
+      </section>
+
+      <section>
+        <h2 class="narrow">Leute im Vergleich</h2>
+        <div class="legend" id="st-people-legend"></div>
+        <ul class="hbars" id="st-people"></ul>
+      </section>
+
+      <section>
+        <h2 class="narrow">Pro Person</h2>
+        <p class="note">Dosen pro Woche, alle auf derselben Skala. Tippen filtert die Statistik.</p>
+        <div class="multi" id="st-multi"></div>
+      </section>
+
+      <section>
+        <h2 class="narrow">Rekorde</h2>
+        <ul class="rows facts" id="st-facts"></ul>
+      </section>
+    </div>
+  </div>
   <p class="account"><span id="who"></span> <button class="link" id="signout" type="button">Abmelden</button></p>
   </div>
 </main>
@@ -286,6 +436,7 @@
   </div>
 </dialog>
 <div class="toast" id="toast" role="status"></div>
+<div class="tip" id="tip" aria-hidden="true"></div>
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js";
@@ -656,6 +807,7 @@
       : `<li class="zero"><span>Hier erscheinen die zuletzt eingetragenen Dosen.</span></li>`;
     $("more").hidden = recent.length <= LOG_SHORT;
     $("more").textContent = showAll ? "Weniger anzeigen" : `Alle ${recent.length} anzeigen`;
+    if (!$("view-stats").hidden) renderStats();
   }
 
   function renderReview() {
@@ -801,6 +953,433 @@
     clearTimeout(toast.timer);
     toast.timer = setTimeout(() => t.classList.remove("show"), 2200);
   }
+
+  // ---------- Statistics view ----------
+  const STACK = ["clever", "redbull", "sbudget", "other"]; // chart order: keeps green and red apart for colorblind readers
+  const SUGAR_PER_100ML = 11; // g, rough value for a sugared energy drink
+  const DAY = 86400000;
+  const WEEKDAYS = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
+  let statPerson = null; // null = everyone
+  let statGran = "week";
+  let cum = null; // scales of the cumulative chart, for its hover crosshair
+
+  const startOfDay = (t) => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d; };
+  const startOfWeek = (t) => { const d = startOfDay(t); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return d; };
+  const weekday = (t) => (new Date(t).getDay() + 6) % 7;
+  const num = (x, digits = 0) => x.toLocaleString("de-AT", { maximumFractionDigits: digits });
+  const ddmm = (t) => { const d = new Date(t); return `${d.getDate()}.${d.getMonth() + 1}.`; };
+  const hhmm = (t) => new Date(t).toLocaleTimeString("de-AT", { hour: "2-digit", minute: "2-digit" });
+  const cansText = (n) => `${num(n)} ${n === 1 ? "Dose" : "Dosen"}`;
+  const brandFill = (k) => `var(${BRANDS[k].color})`;
+  const isSugarfree = (e) => /sugarfree|zero/i.test(e.flavor);
+  // the first bulk import (ids import000...) holds the cans drunk before the counter existed: counted, but undated
+  const isStartStock = (e) => e.id.startsWith("import");
+  const dated = (list) => list.filter((e) => !isStartStock(e));
+  const firstTs = () => (entries.find((e) => !isStartStock(e)) ?? entries[0]).ts;
+  const weeksSoFar = () => Math.max(1, (Date.now() - startOfDay(firstTs())) / (7 * DAY));
+  const countBy = (list, key) => {
+    const m = new Map();
+    for (const e of list) { const k = key(e); m.set(k, (m.get(k) ?? 0) + 1); }
+    return m;
+  };
+  const most = (m) => [...m].sort((a, b) => b[1] - a[1])[0];
+  const ago = (t) => {
+    const d = Math.round((startOfDay(Date.now()) - startOfDay(t)) / DAY);
+    return d === 0 ? "heute" : d === 1 ? "gestern" : `vor ${d} Tagen`;
+  };
+  const svg = (w, h, body, name) =>
+    `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(name)}">${body}</svg>`;
+  // a column: 4px rounded data-end, square at the baseline
+  const roundTop = (x, y, w, h) => {
+    const r = Math.min(4, h, w / 2);
+    return `M${x},${y + h}V${y + r}Q${x},${y} ${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h}Z`;
+  };
+  function niceScale(v, ticks) {
+    const raw = Math.max(1, v) / ticks;
+    const mag = 10 ** Math.floor(Math.log10(raw));
+    const step = Math.max(1, [1, 2, 5, 10].map((m) => m * mag).find((s) => s >= raw));
+    return { step, max: Math.ceil(Math.max(1, v) / step) * step };
+  }
+  const brandLegend = (list) => {
+    const by = countBy(list, (e) => e.brand);
+    return STACK.filter((k) => by.get(k)).map((k) => `<span><i style="--c: ${brandFill(k)}"></i>${BRANDS[k].name}</span>`).join("");
+  };
+
+  // Every day or week from the first can until now, with its cans per brand
+  function buckets(list, gran) {
+    const out = [], now = Date.now();
+    for (let d = gran === "week" ? startOfWeek(firstTs()) : startOfDay(firstTs()); d <= now; ) {
+      const next = new Date(d);
+      next.setDate(d.getDate() + (gran === "week" ? 7 : 1));
+      out.push({ start: d, end: next, n: 0, by: Object.fromEntries(STACK.map((k) => [k, 0])) });
+      d = next;
+    }
+    for (const e of list) {
+      const b = out.find((b) => e.ts >= b.start && e.ts < b.end);
+      if (b) { b.n++; b.by[e.brand]++; }
+    }
+    return out;
+  }
+
+  const bucketTip = (b, gran) =>
+    `${gran === "week" ? `Woche ab ${shortDayFmt.format(b.start)}` : dayFmt.format(b.start)}: ${cansText(b.n)}`
+    + (b.n ? "\n" + STACK.filter((k) => b.by[k]).map((k) => `${BRANDS[k].name} ${b.by[k]}`).join(", ") : "");
+
+  function columnChart(bs, { width, height, max, axis = true, stacked = true, labelAt = () => true, tip }) {
+    const ml = axis ? 30 : 0, mr = 2, mt = 8, mb = axis ? 22 : 1;
+    const iw = width - ml - mr, ih = height - mt - mb;
+    const scale = niceScale(max, axis ? 4 : 1);
+    const y = (v) => mt + ih - (v / scale.max) * ih;
+    const band = iw / bs.length, bw = Math.max(2, Math.min(24, band * 0.7));
+    let s = "";
+    if (axis) for (let v = scale.step; v <= scale.max; v += scale.step) {
+      s += `<line class="grid" x1="${ml}" x2="${width - mr}" y1="${y(v)}" y2="${y(v)}"/>`
+        + `<text x="${ml - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`;
+    }
+    let lastLabel = -Infinity;
+    bs.forEach((b, i) => {
+      const x0 = ml + i * band, x = x0 + (band - bw) / 2;
+      const segs = stacked
+        ? STACK.filter((k) => b.by[k]).map((k) => [b.by[k], brandFill(k)])
+        : b.n ? [[b.n, "var(--silver)"]] : [];
+      let base = y(0);
+      segs.forEach(([v, fill], j) => {
+        const h = (v / scale.max) * ih, gap = j ? 2 : 0; // 2px surface gap between stacked parts
+        if (h - gap > 0.5) {
+          s += j === segs.length - 1
+            ? `<path d="${roundTop(x, base - h, bw, h - gap)}" fill="${fill}"/>`
+            : `<rect x="${x}" y="${base - h}" width="${bw}" height="${h - gap}" fill="${fill}"/>`;
+        }
+        base -= h;
+      });
+      if (tip) s += `<rect class="hit" x="${x0}" y="${mt}" width="${band}" height="${ih}" data-tip="${esc(tip(b))}"/>`;
+      const cx = x0 + band / 2;
+      if (axis && labelAt(b) && cx - lastLabel >= 46 && cx + 18 <= width) {
+        s += `<text x="${cx}" y="${height - 6}" text-anchor="middle">${ddmm(b.start)}</text>`;
+        lastLabel = cx;
+      }
+    });
+    return s + `<line class="axis" x1="${ml}" x2="${width - mr}" y1="${y(0)}" y2="${y(0)}"/>`;
+  }
+
+  // Running total over time; with a goal, also the goal line and where the current pace reaches it
+  function cumulativeChart(list, width, goal) {
+    const height = 210, ml = 34, mr = 14, mt = 16, mb = 22, iw = width - ml - mr, ih = height - mt - mb;
+    const now = Date.now(), t0 = startOfDay(firstTs()).getTime(), n = list.length;
+    const base = list.filter(isStartStock).length, timed = dated(list);
+    let eta = null;
+    if (goal && n && n < goal) {
+      const since = Math.max(t0, now - 28 * DAY); // pace of the last four weeks
+      const recent = timed.filter((e) => e.ts >= since).length;
+      if (recent && now - since > 2 * DAY) eta = now + ((goal - n) * (now - since)) / recent;
+      if (eta > now + 365 * DAY) eta = null;
+    }
+    const t1 = Math.max(eta ?? now, t0 + DAY);
+    const scale = niceScale(goal ? Math.max(goal, n) : n, 4);
+    const x = (t) => ml + ((t - t0) / (t1 - t0)) * iw;
+    const y = (v) => mt + ih - (v / scale.max) * ih;
+    let s = "";
+    for (let v = scale.step; v <= scale.max; v += scale.step) {
+      s += `<line class="grid" x1="${ml}" x2="${width - mr}" y1="${y(v)}" y2="${y(v)}"/>`
+        + `<text x="${ml - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`;
+    }
+    let last = -Infinity;
+    for (let d = startOfWeek(t0); d <= t1; d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 7)) {
+      const cx = x(d);
+      if (cx >= ml && cx - last >= 52 && cx + 18 <= width) {
+        s += `<text x="${cx}" y="${height - 6}" text-anchor="middle">${ddmm(d)}</text>`;
+        last = cx;
+      }
+    }
+    let line = `M${x(t0)},${y(0)}V${y(base)}`;
+    timed.forEach((e, i) => { line += `H${x(e.ts)}V${y(base + i + 1)}`; });
+    line += `H${x(now)}`;
+    s += `<path d="${line}V${y(0)}H${x(t0)}Z" fill="var(--silver)" fill-opacity=".1"/>`;
+    s += `<path d="${line}" fill="none" stroke="var(--silver)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+    if (goal) {
+      s += `<line class="goal-line" x1="${ml}" x2="${width - mr}" y1="${y(goal)}" y2="${y(goal)}"/>`
+        + `<text x="${ml + 4}" y="${y(goal) - 6}">Ziel: ${goal} Dosen</text>`;
+      if (eta) {
+        s += `<line class="proj" x1="${x(now)}" y1="${y(n)}" x2="${x(eta)}" y2="${y(goal)}"/>`
+          + `<circle cx="${x(eta)}" cy="${y(goal)}" r="4" fill="var(--bg)" stroke="var(--muted)" stroke-width="2"/>`
+          + `<text x="${x(eta)}" y="${y(goal) - 9}" text-anchor="end">ca. ${ddmm(eta)}</text>`;
+      }
+    }
+    s += `<line class="axis" x1="${ml}" x2="${width - mr}" y1="${y(0)}" y2="${y(0)}"/>`;
+    s += `<line class="cross" id="cum-cross" y1="${mt}" y2="${y(0)}" visibility="hidden"/>`;
+    s += `<circle cx="${x(now)}" cy="${y(n)}" r="4" fill="var(--silver)" stroke="var(--bg)" stroke-width="2"/>`
+      + `<text class="val" x="${x(now) - 8}" y="${y(n) - 8}" text-anchor="end">${n}</text>`;
+    s += `<circle id="cum-dot" r="4" fill="var(--silver)" stroke="var(--bg)" stroke-width="2" visibility="hidden"/>`;
+    s += `<rect class="cum-hit" x="${ml}" y="${mt}" width="${iw}" height="${ih}" fill="transparent"/>`;
+    cum = { list: timed, base, x, y };
+    return { body: svg(width, height, s, goal ? "Dosen insgesamt und Weg zum Ziel" : "Dosen insgesamt"), eta };
+  }
+
+  function heatmap(list) {
+    list = dated(list);
+    const hours = dated(entries).map((e) => new Date(e.ts).getHours());
+    if (!hours.length) return `<p class="note">Noch keine Dosen mit Uhrzeit.</p>`;
+    const h0 = Math.min(...hours), h1 = Math.max(...hours), cols = h1 - h0 + 1;
+    const days = [0, 1, 2, 3, 4].concat(dated(entries).some((e) => weekday(e.ts) > 4) ? [5, 6] : []);
+    const grid = Object.fromEntries(days.map((d) => [d, Array(cols).fill(0)]));
+    for (const e of list) {
+      const row = grid[weekday(e.ts)], i = new Date(e.ts).getHours() - h0;
+      if (row && i >= 0 && i < cols) row[i]++;
+    }
+    const max = Math.max(1, ...days.flatMap((d) => grid[d]));
+    let h = `<span></span>`;
+    for (let i = 0; i < cols; i++) h += `<span class="h">${cols > 12 && i % 2 ? "" : h0 + i}</span>`;
+    h += `<span class="h tot">Σ</span>`;
+    for (const d of days) {
+      h += `<span>${WEEKDAYS[d].slice(0, 2)}</span>`;
+      grid[d].forEach((c, i) => {
+        const bg = c ? ` style="background: color-mix(in oklab, var(--heat) ${Math.round(20 + (80 * c) / max)}%, var(--raised))"` : "";
+        h += `<span class="cell"${bg} data-tip="${esc(`${WEEKDAYS[d]}, ${h0 + i} bis ${h0 + i + 1} Uhr: ${cansText(c)}`)}"></span>`;
+      });
+      h += `<span class="tot">${grid[d].reduce((a, b) => a + b, 0)}</span>`;
+    }
+    return `<div class="heat" style="grid-template-columns: 1.8em repeat(${cols}, minmax(0, 1fr)) 2.2em">${h}</div>`
+      + `<div class="heat-key"><span>1</span><i></i><span>${max} Dosen pro Feld</span></div>`;
+  }
+
+  function shareBar(list, width) {
+    const by = countBy(list, (e) => e.brand), n = list.length;
+    const parts = STACK.filter((k) => by.get(k));
+    const bar = parts.map((k) => {
+      const v = by.get(k), pct = (v / n) * 100;
+      const fits = (pct / 100) * width >= 48;
+      return `<span style="flex: ${v} 1 0; --c: ${brandFill(k)}" data-tip="${esc(`${BRANDS[k].name}: ${cansText(v)} (${num(pct)} %)`)}">${fits ? `${num(pct)} %` : ""}</span>`;
+    }).join("");
+    const legend = parts.map((k) => `<span><i style="--c: ${brandFill(k)}"></i>${BRANDS[k].name}, ${cansText(by.get(k))}</span>`).join("");
+    return `<div class="share" role="img" aria-label="${esc(parts.map((k) => `${BRANDS[k].name} ${num((by.get(k) / n) * 100)} %`).join(", "))}">${bar}</div><div class="legend">${legend}</div>`;
+  }
+
+  function flavorBars(list) {
+    const top = [...countBy(list, (e) => `${e.brand}|${e.flavor}`)].sort((a, b) => b[1] - a[1]).slice(0, 8);
+    const max = top[0]?.[1] ?? 1;
+    return top.map(([key, v]) => {
+      const [brand, flavor] = key.split("|");
+      const name = label({ brand, flavor });
+      return `<li><span class="name">${esc(name)}</span>
+        <span class="track"><span style="width: ${(v / max) * 100}%; --c: ${brandFill(brand)}" data-tip="${esc(`${name}: ${cansText(v)}`)}"></span></span>
+        <span class="n">${v}</span></li>`;
+    }).join("");
+  }
+
+  function peopleBars(people) {
+    const max = people[0][1];
+    return people.map(([p, n]) => {
+      const by = countBy(entries.filter((e) => e.person === p), (e) => e.brand);
+      const segs = STACK.filter((k) => by.get(k)).map((k) =>
+        `<span style="flex: ${by.get(k)} 1 0; --c: ${brandFill(k)}" data-tip="${esc(`${p}: ${BRANDS[k].name} ${by.get(k)} (${num((by.get(k) / n) * 100)} %)`)}"></span>`).join("");
+      return `<li data-person="${esc(p)}" class="${statPerson && statPerson !== p ? "dim" : ""}">
+        <span class="name">${esc(p)}</span>
+        <span><span class="track" style="width: ${(n / max) * 100}%">${segs}</span></span>
+        <span class="n">${n}</span></li>`;
+    }).join("");
+  }
+
+  function personCards(people) {
+    const weeks = Object.fromEntries(people.map(([p]) => [p, buckets(dated(entries).filter((e) => e.person === p), "week")]));
+    const max = Math.max(...Object.values(weeks).flatMap((bs) => bs.map((b) => b.n)));
+    $("st-multi").innerHTML = people.map(([p, n]) => {
+      const list = entries.filter((e) => e.person === p);
+      const [fav, favN] = most(countBy(list, (e) => label(e)));
+      return `<button type="button" class="card${statPerson === p ? " on" : ""}" data-person="${esc(p)}">
+        <span class="card-head"><b class="narrow">${esc(p)}</b><span>${cansText(n)}</span></span>
+        <span class="mini" data-mini="${esc(p)}"></span>
+        <span class="meta">${dated(list).length ? `Ø ${num(dated(list).length / weeksSoFar(), 1)} pro Woche, zuletzt ${ago(list.at(-1).ts)}` : "nur Startbestand"}</span>
+        <span class="meta">Lieblingssorte: ${esc(fav)} (${favN}×)</span>
+      </button>`;
+    }).join("");
+    for (const el of $("st-multi").querySelectorAll("[data-mini]")) {
+      const p = el.dataset.mini, w = el.clientWidth;
+      el.innerHTML = svg(w, 48, columnChart(weeks[p], {
+        width: w, height: 48, max, axis: false, stacked: false,
+        tip: (b) => `${p}, Woche ab ${shortDayFmt.format(b.start)}: ${cansText(b.n)}`,
+      }), `${p}: Dosen pro Woche`);
+    }
+  }
+
+  function facts(all) {
+    const rows = [], list = dated(all);
+    if (list.length) timeFacts(list, rows);
+    const known = all.filter((e) => e.brand !== "other");
+    if (known.length) {
+      const spent = known.reduce((s, e) => s + e.cents, 0);
+      rows.push(["Ø Preis pro Dose", "mit Pfand, ohne Unbekannt/Gast", euro(spent / known.length)]);
+      const saved = known.length * unit("redbull") - spent;
+      if (saved > 0) rows.push(["Gespart", "gegenüber nur Red Bull", euro(saved)]);
+      const sugared = known.filter((e) => !isSugarfree(e)).length;
+      rows.push(["Zucker", `geschätzt, ${sugared} von ${known.length} Dosen mit Zucker, ${SUGAR_PER_100ML} g pro 100 ml`,
+        `${num((sugared * CAN_ML * SUGAR_PER_100ML) / 100 / 1000, 2)} kg`]);
+    }
+    return rows.map(([what, meta, val]) => `
+      <li><span class="what">${esc(what)}<span class="meta">${esc(meta)}</span></span><span class="val">${esc(val)}</span></li>`).join("");
+  }
+
+  function timeFacts(list, rows) {
+    const days = countBy(list, (e) => dayKey(new Date(e.ts)));
+    const [bestDay, bestDayN] = most(days);
+    rows.push(["Rekordtag", dayFmt.format(parseDay(bestDay)), cansText(bestDayN)]);
+    const bestWeek = buckets(list, "week").reduce((a, b) => (b.n > a.n ? b : a));
+    rows.push(["Stärkste Woche", `Woche ab ${shortDayFmt.format(bestWeek.start)}`, cansText(bestWeek.n)]);
+    // school days (Mo-Fr) in a row with at least one can; a weekend doesn't break it
+    const school = [...days.keys()].map(parseDay).filter((d) => d.getDay() % 6 !== 0).sort((a, b) => a - b);
+    let best = null, run = null;
+    for (const d of school) {
+      const next = run && new Date(run.end);
+      next?.setDate(next.getDate() + (next.getDay() === 5 ? 3 : 1));
+      if (next && dayKey(next) === dayKey(d)) { run.end = d; run.len++; }
+      else run = { start: d, end: d, len: 1 };
+      if (!best || run.len > best.len) best = { ...run };
+    }
+    if (best) rows.push(["Längste Serie", `Schultage in Folge mit Dose, ${ddmm(best.start)} bis ${ddmm(best.end)}`, `${best.len} ${best.len === 1 ? "Tag" : "Tage"}`]);
+    const minutes = (e) => new Date(e.ts).getHours() * 60 + new Date(e.ts).getMinutes();
+    const byTime = [...list].sort((a, b) => minutes(a) - minutes(b));
+    const early = byTime[0], late = byTime.at(-1);
+    rows.push(["Früheste Dose", `${label(early)}, ${early.person}, ${shortDayFmt.format(new Date(early.ts))}`, hhmm(early.ts)]);
+    rows.push(["Späteste Dose", `${label(late)}, ${late.person}, ${shortDayFmt.format(new Date(late.ts))}`, hhmm(late.ts)]);
+    if (list.length > 1) {
+      let gap = 0, gi = 1;
+      for (let i = 1; i < list.length; i++) if (list[i].ts - list[i - 1].ts > gap) { gap = list[i].ts - list[i - 1].ts; gi = i; }
+      rows.push(["Längste Pause", `ohne Dose, ${ddmm(list[gi - 1].ts)} bis ${ddmm(list[gi].ts)}`,
+        gap >= DAY ? `${num(gap / DAY, 1)} Tage` : `${num(gap / 3600000, 1)} Std.`]);
+    }
+    const [wd, wdN] = most(countBy(list, (e) => weekday(e.ts)));
+    rows.push(["Lieblingstag", `${num((wdN / list.length) * 100)} % aller Dosen mit Datum`, WEEKDAYS[wd]]);
+  }
+
+  function tiles(list) {
+    const n = list.length, spent = list.reduce((s, e) => s + e.cents, 0);
+    const tile = (value, name, sub = "") =>
+      `<div class="tile"><b class="narrow">${value}</b><span>${name}</span>${sub ? `<small>${sub}</small>` : ""}</div>`;
+    return [
+      tile(num(n), n === 1 ? "Dose" : "Dosen", statPerson ? `${num((n / entries.length) * 100)} % von allen` : ""),
+      tile(num(dated(list).length / weeksSoFar(), 1), "pro Woche", "im Schnitt"),
+      tile(num((n * CAN_ML) / 1000, 2), "Liter"),
+      tile(num((n * CAN_ML * CAFFEINE_PER_100ML) / 100 / 1000, 1), "g Koffein"),
+      tile(euro(spent), "ausgegeben"),
+    ].join("");
+  }
+
+  function renderStats() {
+    const has = entries.length > 0;
+    $("st-empty").hidden = has;
+    $("st-body").hidden = !has;
+    if (!has) return;
+    const people = [...countBy(entries, (e) => e.person)].sort((a, b) => b[1] - a[1]);
+    if (statPerson && !people.some(([p]) => p === statPerson)) statPerson = null;
+    const list = statPerson ? entries.filter((e) => e.person === statPerson) : entries;
+
+    $("st-filter").innerHTML = [["", "Alle"], ...people.map(([p]) => [p, p])].map(([v, t]) =>
+      `<button class="chip" type="button" data-person="${esc(v)}" aria-pressed="${(statPerson ?? "") === v}">${esc(t)}</button>`).join("");
+    $("st-tiles").innerHTML = tiles(list);
+
+    for (const b of document.querySelectorAll("[data-gran]")) b.setAttribute("aria-pressed", b.dataset.gran === statGran);
+    const stock = list.filter(isStartStock).length;
+    $("st-timeline-note").hidden = !stock;
+    $("st-timeline-note").textContent = `Ohne ${cansText(stock)} aus dem Startbestand, die haben kein Datum.`;
+    $("st-timeline-legend").innerHTML = brandLegend(list);
+    const bs = buckets(dated(list), statGran), tw = $("st-timeline").clientWidth;
+    $("st-timeline").innerHTML = svg(tw, 220, columnChart(bs, {
+      width: tw, height: 220, max: Math.max(...bs.map((b) => b.n)),
+      labelAt: (b) => statGran === "week" || b.start.getDay() === 1,
+      tip: (b) => bucketTip(b, statGran),
+    }), `Dosen pro ${statGran === "week" ? "Woche" : "Tag"}, nach Marke`);
+
+    const goal = statPerson ? 0 : GOAL_CANS;
+    const { body, eta } = cumulativeChart(list, $("st-cum").clientWidth, goal);
+    $("st-cum").innerHTML = body;
+    $("st-cum-title").textContent = goal ? "Weg zum Ziel" : "Dosen insgesamt";
+    const startNote = stock ? ` Die Linie startet beim Startbestand (${stock}).` : "";
+    $("st-cum-note").textContent = !goal ? `Alle Dosen von ${statPerson} seit ${shortDayFmt.format(firstTs())}.${startNote}`
+      : list.length >= goal ? "Ziel erreicht!"
+      : eta ? `Noch ${cansText(goal - list.length)}. Im Tempo der letzten vier Wochen ist das Ziel um den ${shortDayFmt.format(eta)} erreicht.${startNote}`
+      : `Noch ${cansText(goal - list.length)}. Im aktuellen Tempo ist das Ziel nicht absehbar.${startNote}`;
+
+    $("st-share").innerHTML = shareBar(list, $("st-share").clientWidth);
+    $("st-heat").innerHTML = heatmap(list);
+    $("st-flavors").innerHTML = flavorBars(list);
+    $("st-people-legend").innerHTML = brandLegend(entries);
+    $("st-people").innerHTML = peopleBars(people);
+    personCards(people);
+    $("st-facts").innerHTML = facts(list);
+  }
+
+  function showView() {
+    const stats = location.hash === "#statistics";
+    $("view-counter").hidden = stats;
+    $("view-stats").hidden = !stats;
+    for (const a of document.querySelectorAll("#tabs a")) {
+      if ((a.dataset.view === "stats") === stats) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    }
+    hideTip();
+    if (stats) renderStats();
+  }
+
+  function hideTip() {
+    $("tip").classList.remove("show");
+    $("cum-cross")?.setAttribute("visibility", "hidden");
+    $("cum-dot")?.setAttribute("visibility", "hidden");
+  }
+  function showTip(text, cx, cy) {
+    const t = $("tip");
+    t.textContent = text;
+    t.classList.add("show");
+    const w = t.offsetWidth, h = t.offsetHeight;
+    const left = Math.min(Math.max(8, cx + 14), innerWidth - w - 8);
+    const top = cy - h - 12 < 8 ? cy + 16 : cy - h - 12;
+    t.style.transform = `translate(${left}px, ${top}px)`;
+  }
+
+  $("view-stats").addEventListener("pointermove", (ev) => {
+    const hit = ev.target.closest(".cum-hit");
+    if (hit && cum?.list.length) {
+      const px = ev.clientX - hit.ownerSVGElement.getBoundingClientRect().left;
+      let i = 0;
+      cum.list.forEach((e, j) => { if (Math.abs(cum.x(e.ts) - px) < Math.abs(cum.x(cum.list[i].ts) - px)) i = j; });
+      const e = cum.list[i], cx = cum.x(e.ts);
+      $("cum-cross").setAttribute("x1", cx);
+      $("cum-cross").setAttribute("x2", cx);
+      $("cum-cross").setAttribute("visibility", "visible");
+      $("cum-dot").setAttribute("cx", cx);
+      $("cum-dot").setAttribute("cy", cum.y(cum.base + i + 1));
+      $("cum-dot").setAttribute("visibility", "visible");
+      return showTip(`${timeFmt.format(new Date(e.ts))}: Dose Nr. ${cum.base + i + 1}\n${label(e)}, ${e.person}`, ev.clientX, ev.clientY);
+    }
+    const t = ev.target.closest("[data-tip]");
+    if (!t) return hideTip();
+    $("cum-cross")?.setAttribute("visibility", "hidden");
+    $("cum-dot")?.setAttribute("visibility", "hidden");
+    showTip(t.dataset.tip, ev.clientX, ev.clientY);
+  });
+  $("view-stats").addEventListener("pointerleave", hideTip);
+  addEventListener("scroll", hideTip, { passive: true });
+
+  $("view-stats").addEventListener("click", (ev) => {
+    const g = ev.target.closest("[data-gran]");
+    if (g) { statGran = g.dataset.gran; return renderStats(); }
+    const p = ev.target.closest("[data-person]");
+    if (!p) return;
+    const v = p.dataset.person || null;
+    const fromChip = p.classList.contains("chip");
+    statPerson = fromChip ? v : statPerson === v ? null : v;
+    renderStats();
+    hideTip();
+    if (!fromChip) {
+      const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+      $("st-filter").scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+    }
+  });
+
+  let resizeFrame = 0;
+  addEventListener("resize", () => {
+    cancelAnimationFrame(resizeFrame);
+    resizeFrame = requestAnimationFrame(() => { if (!$("view-stats").hidden) renderStats(); });
+  });
+  addEventListener("hashchange", showView);
 
   function newId() {
     return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
@@ -980,6 +1559,7 @@
 
   setAuthState("loading", "Lade…");
   initForm();
+  showView();
   render();
   renderDaily();
 </script>
